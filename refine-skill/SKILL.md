@@ -38,6 +38,8 @@ Delete the artifact from the prior iteration if there is one. Do not delete the 
 
 Spawn a sub-agent using the prompt template below. Use model **`composer-2.5-fast`** (Composer 2.5 Fast) unless the user asks for another model. Keep the exercise task to one sentence; do not over-specify how to do the work.
 
+When the skill waits on user approval, the **orchestrator plays the user**.
+
 ### 3. Analyze
 
 Read the sub-agent report. If section 3 says there were no skill issues, treat that as success - skip to **Stop** unless you spotted something the sub-agent missed.
