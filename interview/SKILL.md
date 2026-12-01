@@ -30,11 +30,12 @@ The goal is full alignment with the user, ready for implementation — not an in
    - Identify gaps: which decisions would directly affect implementation scope, file count, PR size, or architecture? Which decisions would change how work flows through the system?
 
 3. **Compute the first frontier and write it** — The open decisions form a tree: every decision branches into the decisions that hang off it. The **frontier** is every decision whose prerequisites are already settled — the questions you can ask *now* without guessing at answers you have not heard yet.
-   - **Postpone dependent questions.** A question whose meaning, options, or usefulness depend on another question still open in the *same* round is not on the frontier — put it in a *later* round, after step 5 settles the prerequisite. Never list it beside the question it branches from. Conditional wording ("if you chose…", "when X still runs…") is a signal to postpone.
+   - **Postpone dependents** — A question whose meaning, options, or usefulness depend on another decision still open in the *same* round is not on the frontier. Never list it beside the prerequisite; queue it for a **later** round after step 5 settles that answer. Conditional wording ("if…", "when…") or a branch label that matches unsettled scope (e.g. a bullet scoped to X while "do we include X?" is still open) signals dependence.
    - **Frontier bar:** Ask only when a decision genuinely matters to behavior, scope, or architecture and cannot be inferred from context. Assume sensible defaults for low-stakes implementation details and obvious corollaries, and record them under locked assumptions instead of asking
    - Each frontier question should be answerable and material to moving forward; hold edge cases that can wait
    - Write questions and recommendations in plain language, framed around behavior and tradeoffs rather than code symbols or implementation jargon
    - Before each `Answer:` line, write `Recommendation:` followed by one sentence stating what you would choose and why
+   - **Independence gate** — After drafting the round, audit every question against every sibling still in that draft. If any sibling's answer could change whether this question applies, what it means, or which options matter, remove it from this round and queue it for the next. Repeat until the round is **independent** (no cross-question dependencies); only then write it to the plan.
    - **Empty frontier → no interview document.** If implied decisions and facts settle every requirement and implementation choice, do not create a `.plan.md`. Skip to step 7
    - Otherwise read the `markdown-plan` skill to write a plan file with an `## Interview` section in the shape of the Example below: `### Locked assumptions` from step 1, then `### Round 1` holding this frontier
 
@@ -59,8 +60,8 @@ The goal is full alignment with the user, ready for implementation — not an in
    - Each round of answers reshapes the tree: settled decisions push the frontier outward and unblock the questions that depended on them
 
 6. **Ask the next round** — Only after step 5 closes the current round (which requires **`next`** first), write the next `### Round N` block if a frontier remains and repeat steps 4 and 5. When the frontier is empty after closing a round, go to step 7; do not append another round.
-   - Append each round at the end using the next index (`### Round 2`, `### Round 3`, and so on); earlier rounds stand as written
-   - Round N+1 is where questions withheld from round N because they depended on unsettled siblings belong — recompute the frontier; do not recycle them into the same round
+   - Draft the next frontier, run the **Independence gate** from step 3, then append with the next index (`### Round 2`, `### Round 3`, and so on); earlier rounds stand as written
+   - Round N+1 holds every question postponed from round N because a sibling was still open; recompute the frontier after each close; never put dependents back into the same round
 
 7. **Interview over — ask before implementing** — Stop interview work. In chat, ask whether the user would like you to implement. Wait for explicit approval before you edit application code, tests, config, or assets, or before you treat the handoff as proceed to sketch in a solutionize workflow. **`next` is not implementation approval.** If an interview plan exists, do not add anything else to it.
 
