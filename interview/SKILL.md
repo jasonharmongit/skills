@@ -29,7 +29,8 @@ The goal is full alignment with the user, ready for implementation — not an in
    - Before treating something as a gap, check whether it is already locked or implied. If yes, do not ask
    - Identify gaps: which decisions would directly affect implementation scope, file count, PR size, or architecture? Which decisions would change how work flows through the system?
 
-3. **Compute the first frontier and write it** — The open decisions form a tree: every decision branches into the decisions that hang off it. The **frontier** is every decision whose prerequisites are already settled — the questions you can ask *now* without guessing at answers you have not heard yet. A question that depends on another question in the same round belongs to a later round.
+3. **Compute the first frontier and write it** — The open decisions form a tree: every decision branches into the decisions that hang off it. The **frontier** is every decision whose prerequisites are already settled — the questions you can ask *now* without guessing at answers you have not heard yet.
+   - **Postpone dependent questions.** A question whose meaning, options, or usefulness depend on another question still open in the *same* round is not on the frontier — put it in a *later* round, after step 5 settles the prerequisite. Never list it beside the question it branches from. Conditional wording ("if you chose…", "when X still runs…") is a signal to postpone.
    - **Frontier bar:** Ask only when a decision genuinely matters to behavior, scope, or architecture and cannot be inferred from context. Assume sensible defaults for low-stakes implementation details and obvious corollaries, and record them under locked assumptions instead of asking
    - Each frontier question should be answerable and material to moving forward; hold edge cases that can wait
    - Write questions and recommendations in plain language, framed around behavior and tradeoffs rather than code symbols or implementation jargon
@@ -58,6 +59,7 @@ The goal is full alignment with the user, ready for implementation — not an in
 
 6. **Ask the next round** — Only after step 5 closes the current round (which requires **`next`** first), write the next `### Round N` block if a frontier remains and repeat steps 4 and 5. When the frontier is empty after closing a round, go to step 7; do not append another round.
    - Append each round at the end using the next index (`### Round 2`, `### Round 3`, and so on); earlier rounds stand as written
+   - Round N+1 is where questions withheld from round N because they depended on unsettled siblings belong — recompute the frontier; do not recycle them into the same round
 
 7. **Interview over — ask before implementing** — Stop interview work. In chat, ask whether the user would like you to implement. Wait for explicit approval before you edit application code, tests, config, or assets, or before you treat the handoff as proceed to sketch in a solutionize workflow. **`next` is not implementation approval.** If an interview plan exists, do not add anything else to it.
 
