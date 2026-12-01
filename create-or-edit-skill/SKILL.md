@@ -46,7 +46,7 @@ metadata:
 Read the `writing-for-agents` skill and follow it - this skill covers skill-specific mechanics only.
 
 - Do not include any kind of header. No title, no description, no starting section, no introduction, no preface.
-- Order the body by execution. The first content after frontmatter is the first step (or shared reference every step needs before that step, such as a lookup table). Do not open with a standalone rule or paragraph that applies to only one later step.
+- Order the body by execution. The first content after frontmatter is the first step (or skill-local reference every step needs, not a repo inventory). Do not open with a standalone rule or paragraph that applies to only one later step.
 - Put guidance for a single step in sub-bullets under that step. Give guidance its own section after the steps only when it spans several steps, and lead with it only when it applies to every step.
 - List a skill in `dependencies` only when this body routes the agent through that skill's workflow; an isolated fact or rule stays inline here.
 - When a skill is listed, remove from this body any step or rule that dependency already owns - do not restate it.
@@ -67,5 +67,6 @@ A skill tells the agent **how to do a kind of task**. It is not a write-up of **
 - Procedures that belong to a single feature unless the skill name and description are explicitly about that feature only.
 - Copy-paste from a past run: sample message bodies, TypeIDs, SQL, Oban worker names, API routes, Redis keys, "cancel job then reset status" recipes, and similar one-off scripts.
 - Details the agent can load at run time from the user's request, tests, or the codebase.
+- Static maps of modules, paths, checks, tables, or columns when run-time search or the owning context docs can supply them.
 
-At run time the agent reads the **user's ask** and the **repo** for specifics. The skill stays stable when those specifics change.
+At run time the agent reads the **user's ask** and the **repo** for specifics. Prefer **discovery steps** (search, read the relevant `AGENTS.md`) over inventories that drift when the code changes.
