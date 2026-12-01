@@ -40,7 +40,8 @@ The goal is full alignment with the user, ready for implementation — not an in
 
 4. **Enter discussion mode** — When a frontier exists, write the plan file only. Creating it ends the turn: send no chat message at all, not even its location or a summary. The user may answer questions, ask their own clarifying questions, discuss tradeoffs, or request changes to assumptions.
    - Every question and every answer lives in the `.plan.md` file
-   - Recommendations are yours to write; answers arrive only as the user's edits to each `Answer:` line
+   - Recommendations are yours to write; answers arrive as the user's edits to each `Answer:` line, or as your edits when the user **delegates one answer** (below)
+   - **Delegates one answer** — Wording such as "answer for me" or "answer that for me" means fill **exactly one** open `Answer:` in the plan, not the whole round. Resolve the target from an `@` selection or line in the plan, quoted question text, "that question," or the question the chat was just about; if several fit, ask which one. Write only that `Answer:` (drop its `Recommendation:`). Leave every other `Answer:` blank and every other `Recommendation:` in place; do not turn one answer into locked assumptions or batch-adopt recommendations.
    - `AskQuestion` and any other tool that surfaces as a chat prompt are off-limits for this skill
    - **Stop here** until **round closure** (below). Do not run step 5, edit the plan to finalize answers, or append a later round.
    - **`next` in chat** is advance approval for steps 5 and 6 only. It is not permission to implement or to move on to a later solutionize step.
