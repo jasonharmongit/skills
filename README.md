@@ -1,6 +1,6 @@
 # skills
 
-a directory of Jason's personal, public skills.
+a library of Jason's personal, public skills.
 
 these are generally pretty specific to how I work--within my org's repo structure and using Grok Build. but I hope there might still be some good things you can learn and apply to your own skills library!
 
