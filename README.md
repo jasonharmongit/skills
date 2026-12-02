@@ -2,29 +2,41 @@
 
 a directory of jason's personal, public skills
 
-## list all skills
+Active skills live under `skills/`. Older ones live under `archived-skills/` (see that README).
+
+## list skills
 
 ~~~bash
+# active only
+npx skills add jasonharmongit/skills --list
+
+# active + archived
 npx skills add jasonharmongit/skills --list --full-depth
 ~~~
 
 ## install a single skill
 
 ~~~bash
-npx skills add jasonharmongit/skills --skill <skill-name> --full-depth
+npx skills add jasonharmongit/skills --skill <skill-name> -a <agent> -g -y
 ~~~
 
-## install all skills
+Use `--full-depth` when installing a skill under `archived-skills/` if the CLI does not find it by name.
+
+## install all active skills
 
 ~~~bash
+npx skills add jasonharmongit/skills --skill '*' -a <agent> -g -y
+~~~
 
-# all skills for a specific agent, global install
+## install all skills (active + archived)
+
+~~~bash
 npx skills add jasonharmongit/skills --skill '*' -a <agent> -g -y --full-depth
 ~~~
 
-`--full-depth` is required so skills under `solutionize/` are discovered (they live outside the default scan paths).
+`archived-skills/` is not a default scan path; `--full-depth` is required to include those skills in a wildcard install.
 
-this will install the proper `.<agent>` directory under your home directory. I tried with a few different ones and it seemed to always just install under a `.agents` directory.
+This installs under the proper `.<agent>` directory in your home directory. In practice that is often `.agents`.
 
 valid agents list:
 
