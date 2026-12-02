@@ -12,7 +12,7 @@ Refine a skill by running it through a sub-agent loop. Read the `create-or-edit-
 
 You need:
 
-- **Skill path** - e.g. `~/private-skills/surge/skills/my-skill/SKILL.md`
+- **Skill path** - e.g. `~/private-skills/<project>/skills/my-skill/SKILL.md`
 - **Exercise task** - one concrete job the skill is meant to handle (keep the sub-agent prompt simple)
 - **Artifact** (optional) - output the skill produces (file, notebook, etc.) that can be deleted so each run starts fresh
 

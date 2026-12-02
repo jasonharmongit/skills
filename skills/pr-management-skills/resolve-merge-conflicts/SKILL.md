@@ -29,7 +29,7 @@ Record the base branch name as `<base>`.
 
 Check the whole **stack** is **linear**. GitHub requires every branch to sit directly on the tip of the branch below it. `gh stack view` marks a broken link with `⚠`. A PR can be `MERGEABLE` while the stack still shows "branches have diverged".
 
-If any link is broken, fix **downstack first** (parent before child). A lower branch that skipped its parent (e.g. petal-components missing a commit from admin-search-lookups) must be rebased and pushed before rebasing branches above it. Rebasing only the top branch leaves duplicate commits and the divergence banner.
+If any link is broken, fix **downstack first** (parent before child). A lower branch that skipped its parent (e.g. `feature-b` missing a commit from `feature-a`) must be rebased and pushed before rebasing branches above it. Rebasing only the top branch leaves duplicate commits and the divergence banner.
 
 When syncing the whole stack, repeat Steps 2–7 **one branch at a time** — each branch onto its updated parent, then push — before moving up.
 

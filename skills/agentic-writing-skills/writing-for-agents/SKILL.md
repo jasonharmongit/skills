@@ -65,7 +65,7 @@ State the target behavior positively. Reserve prohibitions for hard guardrails t
 **Usually keep** (specific to the document, or set by the user):
 
 - Hard rules on behaviour that the agent breaks otherwise
-- Non-obvious repo bootstrap (supervisor trees, env flags, paths that fail silently)
+- Non-obvious repo bootstrap (startup wiring, env flags, paths that fail silently)
 - The output shape the user expects (numbered workflow, before/run/after sections)
 - Scope limits ("one happy path", "one basic scenario")
-- Project conventions agents get wrong (fixtures unavailable outside test, never `ecto.reset` without approval)
+- Project conventions agents get wrong (fixtures unavailable outside test, never destructive database resets without approval)

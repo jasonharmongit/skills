@@ -79,32 +79,31 @@ Script (same directory as this skill): **`summarize_sketch_slack.py`**. Invoke i
 
 **1. Monthly limits**
 
-- Each platform caps outbound messages and verifications by billing plan:
-  - Messages: hobby 500, starter 2,500, growth 15,000 / month; no cap for custom or missing billing
-  - Verifications: hobby 100, starter 350, growth 2,000 / month; same no-cap rule
-- Add `platforms.limit_monthly_messages` for platform override
+- Each tenant caps outbound API calls by plan tier:
+  - Hobby 500, starter 2,500, growth 15,000 / month; no cap for custom or missing billing
+- Add `tenants.limit_monthly_requests` for tenant override
 
-**2. Redis counters** (`RateLimiter`)
+**2. Counter store** (`RateLimiter`)
 
-- New `monthly_message_debit/2` and `monthly_verification_debit/2`: debit N from Redis per platform/month
+- New `monthlyRequestDebit`: deduct N from the counter per tenant and month
 
-**3. Blasts and campaigns**
+**3. Bulk and scheduled runs**
 
-- Blast: debit the whole batch in one DB transaction right before `Oban.insert_all`; block rolls back, allow queues child `SendMessage` jobs prepaid.
-- Campaign: debit the full planned count once before chunking; roll back the campaign if Redis blocks.
-- When campaign already debited: `execute_blast` skips its Redis debit, but still queues prepaid `SendMessage` jobs.
+- Bulk: debit the whole batch in one DB transaction before scheduling child jobs; roll back the batch if the counter blocks.
+- Scheduled run: debit the full planned count once before chunking; roll back the run if the counter blocks.
+- When already debited: the executor skips its counter debit but still schedules prepaid child jobs.
 
-**4. Single message sends** (`SendMessage`)
+**4. Single requests** (`RequestSender`)
 
-- Debit 1 from the message Redis counter before the SMS API.
-  - Skip when uncapped, platform disabled caps, or job is prepaid (`skip_monthly_message_quota_debit: true`).
-- If Redis blocks: mark failed, Slack `:data_issues`, return `{:cancel, ...}` with no retry.
+- Debit 1 from the request counter before the outbound API call.
+  - Skip when uncapped, caps disabled for the tenant, or the job is prepaid.
+- If the counter blocks: mark failed, notify the ops channel, fail the job with no retry.
 
-**5. Verifications** (`SendCode`)
+**5. Webhooks** (`WebhookDispatcher`)
 
-- Save a pending row, debit 1 from the verification Redis counter, then call the provider.
-- If Redis blocks: mark failed, Slack `:data_issues`, cancel with no provider call.
-- If Redis OK: update the same row with the provider result (no second row).
+- Save a pending row, debit 1 from the counter, then call the provider.
+- If the counter blocks: mark failed, cancel with no provider call.
+- If the counter allows: update the same row with the provider result (no second row).
 
 ### Output Contract
 

@@ -19,7 +19,7 @@ metadata:
 - One **main beat** per paragraph (or short sequence). Each beat is a skimmable step in the story; the reader should grasp the flow without clicking anything
 
 **Beat anchors:**
-- At each main beat, embed **one** markdown link on the word or short phrase that best names the action or decision point in plain English—e.g. "When the user [submits](/Users/…/business_information_component.ex#L35) the business information step of campaign registration…"
+- At each main beat, embed **one** markdown link on the word or short phrase that best names the action or decision point in plain English—e.g. "When the user [submits](/Users/…/src/forms/business-info.txt#L35) the business information step of registration…"
 - The link **target** is always a resolved path in the codebase (see **Code references**). Never use a ticket, issue, PR, or doc URL as the beat anchor—even when a Linear or GitHub issue motivated the spike. Read the ticket for context; link the code you traced.
 - The link label is whatever reads naturally in the sentence (often a verb or short phrase), not a module name, file path, or `Module.function` string
 - Surrounding context stays unlinked: "business information step" and "campaign registration" do not need links unless that beat is specifically about them
@@ -63,14 +63,12 @@ Use markdown links only for **beat anchors**—not for every module, function, o
 **Link targets** — resolve the file with realpath before writing:
 
 ```bash
-realpath lib/path/to/file.ex
+realpath path/to/file.txt
 ```
 
 Use that output as the URL. Append `#L…` when the anchor should jump to a specific definition or clause. Do not use relative paths in link URLs.
 
-**Labels** — whatever fits the sentence: usually a verb or short phrase ("submits," "derives campaign type," "builds TCR params"). Do not default to module names, bare function names, namespaces, arity, or file paths as labels.
-
-**Outside lib/** (tests, priv/, scripts) — same rule: natural phrase in the sentence; URL points at the resolved absolute path (file-name-only labels are fine when the beat is clearly about that file, e.g. [structure_test.exs](…)).
+**Labels** — whatever fits the sentence: usually a verb or short phrase ("submits," "derives request type," "builds provider params"). Do not default to module names, bare function names, namespaces, arity, or file paths as labels.
 
 ---
 

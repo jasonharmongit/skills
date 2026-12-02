@@ -11,7 +11,7 @@ metadata:
 - Never discard user work. No destructive git commands (`reset --hard`, `clean -fdx`, branch deletion, force-push, history rewrite) without explicit approval.
 - Always save a recoverable snapshot before moving work around.
 - Stage only named files or hunks. No `git add .` / `git add -A`.
-- Stacking is **organizational only**. Earlier slices may **exclude** hunks or files that depend on work in later slices (for example, omit an enqueue until the worker lands). What is prohibited is **modifying, adding, or stubbing** code in intermediate slices: no rewrites, no stand-ins, no new logic. Every line in a slice must be an exact, unchanged excerpt from the existing work; excluded lines appear unchanged in a later slice.
+- Stacking is **organizational only**. Earlier slices may **exclude** hunks or files that depend on work in later slices (for example, omit job scheduling until its handler lands). What is prohibited is **modifying, adding, or stubbing** code in intermediate slices: no rewrites, no stand-ins, no new logic. Every line in a slice must be an exact, unchanged excerpt from the existing work; excluded lines appear unchanged in a later slice.
 - Always use a linear `gh stack`, even when two slices have no compile-time dependency and could ship as parallel PRs off `main`. Order slices so each one depends only on slices below it; otherwise order by reviewer concern or logical grouping.
 
 ## 1. Gather context
@@ -37,8 +37,8 @@ Branch names use the slice position, a hyphen, then a kebab-case slug from the t
 
 File count: x
 
-- path/to/file.ex
-- path/to/other.ex:start-end
+- path/to/file.txt
+- path/to/other.txt:start-end
 ```
 
 List every path in the slice as one bullet. For intra-file splits, use `path:start-end` line ranges instead of the full path. File count is the number of bullets.

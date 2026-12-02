@@ -65,7 +65,7 @@ A skill tells the agent **how to do a kind of task**. It is not a write-up of **
 **Leave out**
 
 - Procedures that belong to a single feature unless the skill name and description are explicitly about that feature only.
-- Copy-paste from a past run: sample message bodies, TypeIDs, SQL, Oban worker names, API routes, Redis keys, "cancel job then reset status" recipes, and similar one-off scripts.
+- Copy-paste from a past run: sample message bodies, external IDs, SQL, background job names, API routes, cache keys, "cancel job then reset status" recipes, and similar one-off scripts.
 - Details the agent can load at run time from the user's request, tests, or the codebase.
 - Static maps of modules, paths, checks, tables, or columns when run-time search or the owning context docs can supply them.
 - Which repository or workspace to use; invocation already provides the correct codebase.

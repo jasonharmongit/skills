@@ -40,17 +40,17 @@ Phases are executed **in order**. Nothing in an earlier phase may depend on work
 
 When editing, verify **every** phase:
 
-- Earlier phases only introduce foundations later phases consume (migrations, schemas, contexts, APIs, workers, etc.).
+- Earlier phases only introduce foundations later phases consume (persistence, data models, services, APIs, background jobs, etc.).
 - Later phases do not assume symbols, data, or behavior that earlier phases have not already established.
 - Implementation dependencies read forward in time only (Phase 2 may build on Phase 1; Phase 1 must not *implement* Phase 3's symbols or behavior). Naming another phase in a bullet to explain a constraint or contract is fine (see **Weave in phase callouts** above).
 - **Tests last:** any test files, test cases, or test-only work the sketch calls for must live in the **final** phase—and only there. Earlier phases must not include test bullets. If edits introduce or scatter test work, **move** it into the last phase (merge into that phase's bullets if needed).
 
 **Default layering (bottom-up):** when reordering or reshaping work, prefer this stack unless the existing sketch deliberately does otherwise:
 
-1. Infrastructure and persistence (migrations, API layer, config, Oban/queues, external integrations)
-2. Schema / domain models
-3. Context and business logic
-4. Web boundary (controllers, LiveViews, views, routes)
+1. Infrastructure and persistence (schema changes, API layer, config, job queues, external integrations)
+2. Data / domain models
+3. Business logic and domain services
+4. Presentation and API boundary (routes, handlers, templates)
 5. **Final phase only:** tests (and any polish that depends on completed implementation)
 
 If a requested change would violate ordering, **fix the sketch** (rewrite phases and bullets) so dependencies flow downward—do not leave forward references.
