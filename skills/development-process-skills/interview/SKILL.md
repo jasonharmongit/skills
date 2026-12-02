@@ -24,7 +24,6 @@ The goal is full alignment with the user, ready for implementation — not an in
    - External sources and tools: web search, public docs, and read-only checks you can run yourself
    - Do not read local paths outside the immediate repo — including other plan files, other repos, or `~/.cursor/plans` — unless the user explicitly points you there
    - Subagents and codebase search stay inside the fact boundary
-   - Placement: load the `rules.md` from `review-layers`, `review-minimalism`, `review-contracts`, and the `review-structuring` skills (but do not follow the `single-review` skill; use them just to reference their rules). Settle layer, defensiveness, helper extraction, peeling, and return shape from those skills. A choice those skills already decide is not a frontier question
    - Put only *decisions* to the user; resolve any fact you can look up or figure out within the boundary yourself
    - Before treating something as a gap, check whether it is already locked or implied. If yes, do not ask
    - Identify gaps: which decisions would directly affect implementation scope, file count, PR size, or architecture? Which decisions would change how work flows through the system?

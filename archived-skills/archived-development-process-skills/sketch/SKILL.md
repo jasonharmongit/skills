@@ -44,8 +44,6 @@ Sketch only changes that are required to deliver the chosen approach as settled 
 
 To reiterate: prefer the simplest code path that matches how the feature is actually used. Do not add extra guards, normalization, retries, fallbacks, or compatibility shims for hypothetical callers or edge cases the product does not care about.
 
-Load the `rules.md` from `review-layers`, `review-minimalism`, `review-contracts`, and the `review-structuring` skills (but do not follow the `single-review` skill; use them just to reference their rules).
-
 **Phase ordering:** Phases are executed **in order**. Nothing in an earlier phase may depend on work described only in a **later** phase.
 
 - Earlier phases only introduce foundations later phases consume (migrations, schemas, contexts, APIs, workers, etc.).
@@ -70,14 +68,14 @@ Per phase, include only:
   - **handle_params/3** (existing symbol — use its real name)
     - One nested bullet per distinct logical point (ordering, data read, branch, side effect, callee).
     - Another point on its own line; do not chain many clauses in one dash.
-  - **CopyVoicemailGreeting** (new symbol — use the concrete name you propose)
+  - **SyncBatchWorker** (new symbol — use the concrete name you propose)
     - Same pattern: scan-friendly vertical list, not a wall of prose.
 
 Then continue in order as `Phase 2`, `Phase 3`, and so on.
 
 **Bullet hierarchy (step 4):** After the file link, each **symbol or named area** (for example **perform/1**, **send_message/4**, **Oban queues**) gets its own sub-bullet. Under that, use **one further indentation level** so **each new logical point** is its own line: inputs, preload, branch condition, transaction boundary, enqueue choice, cleanup, retry vs terminal failure, and so on. Avoid semicolon chains and single paragraphs that bundle unrelated beats—if you would separate ideas with "then" or "otherwise" in speech, they belong on separate nested bullets.
 
-Do not write vague bullets like "update logic" or "wire this up". Every bullet must name the exact symbol or code area being changed. For an existing function or module attribute, use its actual name (for example **twiml_voicemail/2**). For a new function, worker, migration, or file, use the concrete name you are proposing (for example **Surge.PhoneNumbers.CopyVoicemailGreeting** or **presigned_voicemail_greeting_url/1**) — never generic placeholders like **new_function_name** or **updated_function_name**.
+Do not write vague bullets like "update logic" or "wire this up". Every bullet must name the exact symbol or code area being changed. For an existing function or module attribute, use its actual name (for example **format_payload/2**). For a new function, worker, migration, or file, use the concrete name you are proposing (for example **MyApp.Imports.SyncBatch** or **signed_asset_url/1**) — never generic placeholders like **new_function_name** or **updated_function_name**.
 
 Prefer file-scoped bullets. When one logical change spans multiple files, use one cross-file bullet that names all affected files, and avoid repeating that same change in separate per-file bullets unless a file has a unique nuance.
 
@@ -88,18 +86,18 @@ In phase implementation bullets, avoid optionality phrasing (for example: "or", 
 ```markdown
 ## Sketch
 
-### Phase 1 - Outcome param and list filtering
-**Objective:** Add URL-backed status-category filtering to the paginated API logs list.
-- [SurgeWeb.ApiRequestLive.Index](lib/surge_web/live/api_request_live/index.ex)
+### Phase 1 - Status filter on paginated list
+**Objective:** Add URL-backed status-category filtering to the paginated list view.
+- [MyAppWeb.ItemLive.Index](lib/my_app_web/live/item_live/index.ex)
   - **handle_params/3**
     - Read `status_category` from params.
     - Normalize unknown values to the default category.
-    - Keep `request_id` behavior unchanged.
-  - **load_paginated_requests/3**
-    - Map `status_category` (`all`, `success`, `failed`) to Flop filters on `status`.
-    - Run that mapping before `Flop.validate!/2`.
-- [SurgeWeb.ApiRequestLive.Index](lib/surge_web/live/api_request_live/index.html.heex)
+    - Keep existing search params unchanged.
+  - **load_paginated_items/2**
+    - Map `status_category` (`all`, `success`, `failed`) to query filters on `status`.
+    - Apply that mapping before pagination validation runs.
+- [MyAppWeb.ItemLive.Index](lib/my_app_web/live/item_live/index.html.heex)
   - **render/1**
-    - Add a dropdown for `status_category` in header actions.
+    - Add a dropdown for `status_category` in the header actions.
     - Patch URLs so pagination and search keep the selected value.
 ```
