@@ -37,6 +37,8 @@ When syncing the whole stack, repeat Steps 2–7 **one branch at a time** — ea
 
 Work on the **checked-out branch** only. Sync with `<base>`, resolve its conflict markers, finish the rebase or merge, push.
 
+Keep a **stash-free** working tree through Step 6: do not run `git stash`, `git stash push`, or `git stash pop`. `stash pop` applies `stash@{0}` for the whole repo (often another branch's WIP), not an undo. To compare a file at another revision, use `git show <rev>:<path>`.
+
 ## Step 2 — Sync with the base
 
 Fetch the base, then sync. For a **stacked** branch, **rebase** onto the parent. For a branch based on `main`, **merge** `main`.
@@ -92,7 +94,7 @@ Then finish the in-progress operation:
 
 ## Step 5 — Doctor
 
-Find, read and follow the `doctor` skill. Fix failures only when directly caused by conflict resolution or by changes in **this branch's diff**. If a failure needs edits owned by a downstream PR, it is out of scope — report it and continue to push unless the user says otherwise. If a failure reflects an unresolved semantic choice from the sync, stop and report to the user instead of guessing.
+Find, read and follow the `doctor` skill. The stash-free rule above still applies during doctor. Fix failures only when directly caused by conflict resolution or by changes in **this branch's diff**. If a failure needs edits owned by a downstream PR, it is out of scope — report it and continue to push unless the user says otherwise. If a failure reflects an unresolved semantic choice from the sync, stop and report to the user instead of guessing.
 
 ## Step 6 — Commit and push
 
