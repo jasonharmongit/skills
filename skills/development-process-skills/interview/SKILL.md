@@ -10,7 +10,7 @@ metadata:
 
 Lock the open decisions here. The implementation sketch comes later.
 
-The goal is full alignment with the user, ready for implementation — not an interview for its own sake. Rounds and questions run to whatever number that takes: a single round of one question is a complete interview when it settles everything.
+The goal is full alignment with the user, ready for implementation — not an interview for its own sake. **Zero questions** is a complete interview when the ticket, chat, and repo facts leave no real fork. Otherwise ask only what remains after that bar.
 
 0. **Responsibility gate** — Run before step 1 and before any codebase search under this skill. Use the user's request and, when work is ticket-driven, that issue's title and description only (resolve the issue with the same rules as `explain-ticket` step 1). Judge whether scope has more than one deliverable a reviewer would reasonably ship as separate PRs (for example read-only visibility vs a new write path, API vs dashboard, docs vs product code). A single responsibility: continue silently to step 1.
    - Multiple responsibilities: stop in chat. Open with "Before we continue, I'm noticing multiple responsibilities in scope:", then a numbered list (one plain-language line each). Ask: "Are you sure you want to address all of these at once (say `yes`), or do you want me to break them out into separate tickets (say `separate`)?" Wait for `yes` or `separate`; treat anything else as discussion until one of those appears.
@@ -21,7 +21,7 @@ The goal is full alignment with the user, ready for implementation — not an in
    - Very concise: one short phrase or sentence per bullet
    - **Ticket fidelity** — Restate or split what the ticket (title, description, acceptance criteria) and the user’s explicit chat already require. Do not add net-new product behavior (extra UI, extra surfaced data, new endpoints) from codebase affordances, competitor shape, or problem-statement wording alone.
    - Also lock **implied decisions** and **obvious** corollaries: one reasonable reading of the ticket and approach, with no real fork. Record them here; do not ask the user to confirm them
-   - Investigation may suggest enhancements (“we already load X”, “console Y shows Z”); those stay off locked assumptions until step 3 puts them on the frontier or the user adds them in chat
+   - Investigation may suggest **enhancements** beyond the ticket; keep those off locked assumptions until the user asks. **Precedent** from the same product surface (how sibling features format errors, authorize, or scope inputs) is not an enhancement — lock it in step 2
    - Add a bullet beyond what the approach and chat history already establish only when the user asks for it
    - Hold the list for now. Nothing reaches the plan file until step 3 establishes there is a frontier
 
@@ -33,11 +33,11 @@ The goal is full alignment with the user, ready for implementation — not an in
    - Subagents and codebase search stay inside the fact boundary
    - Put only *decisions* to the user; resolve any fact you can look up or figure out within the boundary yourself
    - Before treating something as a gap, check whether it is already locked or implied. If yes, do not ask
-   - Identify gaps: which decisions would directly affect implementation scope, file count, PR size, or architecture? Which decisions would change how work flows through the system?
+   - Identify gaps: which decisions would change what the ticket **delivers** or what the user **sees**? Placement-only choices (which module owns a check, thin wrapper vs fat controller) are not gaps when every option matches ticket behavior — follow prevailing repo pattern and lock it
 
 3. **Compute the first frontier and write it** — The open decisions form a tree: every decision branches into the decisions that hang off it. The **frontier** is every decision whose prerequisites are already settled — the questions you can ask *now* without guessing at answers you have not heard yet.
    - **Postpone dependents** — A question whose meaning, options, or usefulness depend on another decision still open in the *same* round is not on the frontier. Never list it beside the prerequisite; queue it for a **later** round after step 5 settles that answer. Conditional wording ("if…", "when…") or a branch label that matches unsettled scope (e.g. a bullet scoped to X while "do we include X?" is still open) signals dependence.
-   - **Frontier bar:** Ask only when two or more **reasonable** choices remain after locked assumptions and facts — genuine tradeoffs, not confirmation of what already follows. Put on the frontier net-new user-visible deliverable not spelled out in ticket acceptance criteria (including “show full history” when the ticket only names status, last failure, or latest summary). If only one option fits scope, lock it; do not ask. Assume sensible defaults for low-stakes details that do not change what the ticket delivers or what the user sees
+   - **Frontier bar:** Ask only when two or more **reasonable** choices remain after locked assumptions and facts — genuine tradeoffs, not confirmation of what already follows. If the ticket names a behavior, or repo **precedent** on the same surface already answers it, lock it; do not ask. Net-new user-visible deliverable not spelled out in the ticket still belongs on the frontier (including “show full history” when the ticket only names status). **Preflight:** drop any draft question whose recommendation is already implied by the ticket, locked assumptions, or precedent. Assume sensible defaults for remaining low-stakes details
    - Each frontier question should be answerable and material to moving forward; hold edge cases that can wait
    - Write questions and recommendations in plain language, framed around behavior and tradeoffs rather than code symbols or implementation jargon
    - Before each `Answer:` line, write `Recommendation:` followed by one sentence stating what you would choose and why
