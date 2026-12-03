@@ -12,13 +12,18 @@ Lock the open decisions here. The implementation sketch comes later.
 
 The goal is full alignment with the user, ready for implementation — not an interview for its own sake. Rounds and questions run to whatever number that takes: a single round of one question is a complete interview when it settles everything.
 
+0. **Responsibility gate** — Run before step 1 and before any codebase search under this skill. Use the user's request and, when work is ticket-driven, that issue's title and description only (resolve the issue with the same rules as `explain-ticket` step 1). Judge whether scope has more than one deliverable a reviewer would reasonably ship as separate PRs (for example read-only visibility vs a new write path, API vs dashboard, docs vs product code). A single responsibility: continue silently to step 1.
+   - Multiple responsibilities: stop in chat. Open with "Before we continue, I'm noticing multiple responsibilities in scope:", then a numbered list (one plain-language line each). Ask: "Are you sure you want to address all of these at once (say `yes`), or do you want me to break them out into separate tickets (say `separate`)?" Wait for `yes` or `separate`; treat anything else as discussion until one of those appears.
+   - **`yes`:** Continue with full scope. Record that scope stays combined under locked assumptions in step 1.
+   - **`separate`:** Say you will create separate tickets, then start with the first responsibility. Create a Linear sub-issue per responsibility (`parentId` = parent issue): copy project and milestone from the parent; assign `me`; keep team labels the parent had and add an appropriate type label per slice (`feature`, `bug`, `improvement`, `chore`, `documentation`, …); put every sub-issue except the first in Backlog; keep the first sub-issue in the parent's workflow state when the parent was already started. Comment on the parent that work was split into the sub-issues. Check out the first sub-issue's `gitBranchName`. Continue to step 1 scoped to that responsibility only.
+
 1. **Draft locked assumptions** — Extract assumptions from the approach being explored, your research, investigation, and chat history with the user. Start with the primary approach, then add key constraints, scope boundaries, and decisions already made.
    - Very concise: one short phrase or sentence per bullet
    - Also lock **implied decisions**: corollaries that follow from the user's words and the standard shape of this kind of work (see **Implied decisions** below). Record them here; do not ask the user to confirm them
    - Add a bullet beyond what the approach and chat history already establish only when the user asks for it
    - Hold the list for now. Nothing reaches the plan file until step 3 establishes there is a frontier
 
-2. **Gather facts** — Facts are your job, never the user's. Think deeply about what still needs to be decided, then settle every part of it the environment can answer within the **fact boundary**:
+2. **Gather facts** — Run only after step 0 passes (`yes` or `separate` with a narrowed ticket). Facts are your job, never the user's. Think deeply about what still needs to be decided, then settle every part of it the environment can answer within the **fact boundary**:
    - User-provided context: the current message, attachments, URLs the user sent, and chat history in this conversation
    - The immediate repo: source, tests, docs, and plan files the user attached or named in this conversation
    - External sources and tools: web search, public docs, and read-only checks you can run yourself
