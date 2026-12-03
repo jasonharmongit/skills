@@ -38,4 +38,4 @@ Run this only when the user explicitly says "finish", in a later turn. The steps
    - **flag**: when the user gave a reason, reply with that reason, then resolve. When they gave none, resolve with no reply.
 2. Run `cbc` as its own shell command (collapses bot PR issue comments).
 3. When this pass changed code, read and follow the doctor skill, then commit and push to the PR.
-4. Read `gh pr view --json body,title`. Edit with `gh pr edit` only when the description is wrong about the **core** change the PR delivers. Fixes from comment resolution are out of scope for the body unless they change that core story. Patch stale lines in place; keep structure and voice. Do not add sections (including a test plan). Skip when accurate.
+4. Read `gh pr view --json body,title`. Edit with `gh pr edit` when the title or body is factually wrong or stale after this pass. Patch in place; keep structure and voice. Do not append finish-only work (comment-resolution fixes, thread summaries, test plans, or new sections) unless it changes what the branch actually ships. Skip when accurate.
