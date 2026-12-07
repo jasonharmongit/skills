@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Collapse PR issue discussion comments (not inline review comments). First non-empty,
 # non-HTML-comment line stays visible; the rest goes in one <details> block. Skips
-# comments that already contain CBC_MARKER. Install as `cbc`: see README.md.
+# comments that already contain CDC_MARKER. Install as `cdc`: see README.md.
 
 set -euo pipefail
 
 export GH_PAGER=cat
 
-CBC_MARKER='<!-- cbc:v1 -->'
+CDC_MARKER='<!-- cdc:v1 -->'
+LEGACY_CBC_MARKER='<!-- cbc:v1 -->'
 
 usage() {
   echo "Usage: $0 [NUMBER]" >&2
@@ -47,9 +48,10 @@ if [[ -z "$_pr" ]]; then
 fi
 
 # Drop our marker so it is not kept as a visible line or folded into <details>.
-strip_cbc_marker() {
+strip_cdc_marker() {
   local _text=$1
-  _text=${_text//${CBC_MARKER}/}
+  _text=${_text//${CDC_MARKER}/}
+  _text=${_text//${LEGACY_CBC_MARKER}/}
   printf '%s' "$_text"
 }
 
@@ -96,7 +98,7 @@ unwrap_outer_details() {
 prepare_body_for_collapse() {
   local _text=$1
 
-  _text=$(strip_cbc_marker "$_text")
+  _text=$(strip_cdc_marker "$_text")
   _text=$(peel_leading_noise "$_text")
   _text=$(unwrap_outer_details "$_text")
   _text=$(peel_leading_noise "$_text")
@@ -108,7 +110,7 @@ collapse_issue_comment() {
   local _body=$2
   local _work _first_line _rest _new_body
 
-  if [[ "$_body" == *"$CBC_MARKER"* ]]; then
+  if [[ "$_body" == *"$CDC_MARKER"* ]] || [[ "$_body" == *"$LEGACY_CBC_MARKER"* ]]; then
     return 0
   fi
 
@@ -125,7 +127,7 @@ collapse_issue_comment() {
 ${_rest}
 
 </details>
-${CBC_MARKER}
+${CDC_MARKER}
 "
 
   jq -n --arg body "$_new_body" '{body: $body}' \
